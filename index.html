@@ -18,37 +18,70 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 50% 18%, #161616 0%, #0d0d0d 62%);
+      background:
+        radial-gradient(55% 42% at 50% 82%, rgba(242, 178, 51, 0.07), transparent 70%),
+        radial-gradient(80% 60% at 50% 12%, #181818 0%, #0c0c0c 55%, #070707 100%);
       color: #fff;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      padding: 24px 16px;
+      padding: 28px 16px;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.5px);
+      background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(72% 62% at 50% 45%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(72% 62% at 50% 45%, #000 0%, transparent 78%);
+      opacity: 0.5;
     }
     .stage {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
-      width: min(520px, 92vw);
+      width: min(560px, 92vw);
     }
     .card {
       position: relative;
       width: 100%;
-      background: var(--ink);
-      border-radius: 28px;
-      padding: 28px 30px 30px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+      background: linear-gradient(180deg, #0c0c0c 0%, #080808 55%, #050505 100%);
+      border-radius: 30px;
+      padding: 30px 32px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.72),
+        0 0 60px rgba(242, 178, 51, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
       overflow: hidden;
+      isolation: isolate;
     }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(72% 52% at 50% 86%, rgba(242, 178, 51, 0.24), transparent 70%),
+        radial-gradient(55% 42% at 28% 0%, rgba(255, 255, 255, 0.06), transparent 72%);
+      opacity: calc(0.16 + 0.68 * var(--bass, 0) + 0.16 * var(--energy, 0));
+    }
+    .card > * { position: relative; z-index: 1; }
     .eyebrow {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-size: 11px;
-      letter-spacing: 0.16em;
+      font-weight: 500;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+      color: #9b9280;
+      margin-bottom: 12px;
     }
     .eyebrow::before {
       content: "";
@@ -56,42 +89,52 @@
       height: 6px;
       border-radius: 50%;
       background: var(--amber);
+      box-shadow: 0 0 14px rgba(242, 178, 51, 0.65);
+      transform: scale(calc(1 + 0.55 * var(--bass, 0)));
       flex: none;
     }
     .source-badge {
       margin-left: auto;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       font-size: 10px;
-      color: #77705f;
-      border: 1px solid #222;
+      color: #a39b8c;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 4px 9px;
       white-space: nowrap;
     }
     h1 {
-      font-size: clamp(24px, 5.8vw, 32px);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-size: clamp(25px, 5.6vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .subtitle {
-      font-size: clamp(20px, 5vw, 28px);
-      font-weight: 300;
-      color: #c8c8c8;
-      margin-top: 2px;
+      font-size: clamp(17px, 4.4vw, 22px);
+      font-weight: 400;
+      color: #a9a294;
+      margin-top: 4px;
       margin-bottom: 20px;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .meta-in { animation: metaIn 0.38s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    @keyframes metaIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: none; }
+    }
     canvas {
       display: block;
       width: 100%;
-      height: 200px;
+      height: 220px;
+      border-radius: 12px;
+      background: radial-gradient(85% 110% at 50% 108%, rgba(242, 178, 51, 0.055), transparent 68%);
     }
     .lower-third {
       display: none;
@@ -109,36 +152,47 @@
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 3px;
       justify-content: center;
+      align-items: center;
+      padding: 5px;
+      max-width: 100%;
+      background: rgba(20, 20, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     button, .file-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: #1f1f1f;
-      color: #eee;
-      border: 1px solid #333;
-      border-radius: 9px;
-      padding: 8px 12px;
+      background: transparent;
+      color: #c7c2b6;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 13px;
       font: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
+      font-weight: 500;
       line-height: 1.2;
       cursor: pointer;
-      transition: background .15s, border-color .15s, color .15s;
+      transition: background .18s, border-color .18s, color .18s, box-shadow .18s;
       user-select: none;
     }
-    button:hover, .file-btn:hover { background: #292929; border-color: #414141; }
+    button:hover, .file-btn:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.07); color: #fff; }
     button:active, .file-btn:active { transform: translateY(0.5px); }
     button:focus-visible, input:focus-visible, .file-btn:focus-within, .sp-progress:focus-visible {
       outline: 2px solid var(--amber);
       outline-offset: 2px;
     }
     button[aria-pressed="true"], .file-btn[data-active="true"] {
-      background: #272116;
-      border-color: #6b5226;
-      color: #f4c56d;
+      background: linear-gradient(180deg, rgba(242, 178, 51, 0.20), rgba(242, 178, 51, 0.11));
+      border-color: rgba(242, 178, 51, 0.4);
+      color: #ffd58a;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 16px rgba(242, 178, 51, 0.13);
     }
     .file-btn { position: relative; }
     .file-btn input[type="file"] {
@@ -231,10 +285,13 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     @media (max-width: 420px) {
       .card { padding: 22px 20px 24px; border-radius: 24px; }
-      canvas { height: 180px; }
+      canvas { height: 190px; }
+      .controls { gap: 2px; padding: 4px; }
+      button, .file-btn { padding: 7px 10px; font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       button, .file-btn, .toast, .sp-progress-fill { transition: none; }
+      .meta-in { animation: none; }
     }
   </style>
 </head>
@@ -378,10 +435,13 @@ let bandTilt = [];
 let samplePos = null, sampleSr = 0, sampleCols = 0;
 let freqDb = null;
 let inactiveLayer = document.createElement("canvas");
+let bloomLayer = document.createElement("canvas");
 let glowSprite = null;
 let lastT = 0, rafId = 0;
 let mode = "demo";                   // "demo" | "audio" | "spotify"
 let activeAnalyser = null;
+let cardEl = null;
+let vizEnergy = 0, vizBass = 0, lastDomT = 0;
 
 function layout() {
   const rect = canvas.getBoundingClientRect();
@@ -403,6 +463,7 @@ function layout() {
     buildBands();
   }
   buildInactiveLayer();
+  buildBloomLayer();
   buildGlowSprite();
 }
 
@@ -477,29 +538,52 @@ function buildInactiveLayer() {
   const g = inactiveLayer.getContext("2d");
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   g.clearRect(0, 0, W, H);
+
+  // Soft ambient lighting: warm floor glow + cool top spotlight.
+  const reach = Math.max(W, H);
+  let grad = g.createRadialGradient(W * 0.5, H * 1.08, 0, W * 0.5, H * 1.08, reach * 0.9);
+  grad.addColorStop(0, "rgba(242, 178, 51, 0.085)");
+  grad.addColorStop(0.55, "rgba(242, 178, 51, 0.02)");
+  grad.addColorStop(1, "rgba(242, 178, 51, 0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+  grad = g.createRadialGradient(W * 0.5, -H * 0.25, 0, W * 0.5, -H * 0.25, reach);
+  grad.addColorStop(0, "rgba(255, 255, 255, 0.04)");
+  grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+
+  // Unlit LED grid, drawn row by row so the top amber zone stays hinted.
   const gapX = W / COLS, gapY = H / ROWS;
-  const r = Math.min(gapX, gapY) * 0.295;
-  g.fillStyle = "#242424";
-  g.beginPath();
-  for (let c = 0; c < COLS; c++) {
-    const x = (c + 0.5) * gapX;
-    for (let row = 0; row < ROWS; row++) {
-      const y = H - (row + 0.5) * gapY;
+  const r = Math.min(gapX, gapY) * 0.33;
+  for (let row = 0; row < ROWS; row++) {
+    const y = H - (row + 0.5) * gapY;
+    g.fillStyle = row >= AMBER_ZONE ? "#2a2318" : "#222222";
+    g.beginPath();
+    for (let c = 0; c < COLS; c++) {
+      const x = (c + 0.5) * gapX;
       g.moveTo(x + r, y);
       g.arc(x, y, r, 0, TAU);
     }
+    g.fill();
   }
-  g.fill();
+}
+
+function buildBloomLayer() {
+  // Half-resolution scratch canvas; blurred and added back for soft LED bloom.
+  bloomLayer.width = Math.max(1, Math.round(W * 0.5));
+  bloomLayer.height = Math.max(1, Math.round(H * 0.5));
 }
 
 function buildGlowSprite() {
-  const size = 64;
+  const size = 96;
   const c = document.createElement("canvas");
   c.width = c.height = size;
   const g = c.getContext("2d");
   const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, "rgba(246, 184, 62, 0.62)");
-  grad.addColorStop(0.34, "rgba(242, 178, 51, 0.24)");
+  grad.addColorStop(0, "rgba(255, 224, 158, 0.88)");
+  grad.addColorStop(0.22, "rgba(246, 184, 62, 0.42)");
+  grad.addColorStop(0.55, "rgba(242, 178, 51, 0.12)");
   grad.addColorStop(1, "rgba(242, 178, 51, 0)");
   g.fillStyle = grad;
   g.fillRect(0, 0, size, size);
@@ -545,6 +629,28 @@ function updateBands(dt, t) {
   }
 }
 
+// Drive the card's ambient backlight from smoothed low-end / overall energy.
+function updateEnergy(dt, now) {
+  let sum = 0, bass = 0;
+  const bassBands = Math.max(1, Math.round(COLS * 0.22));
+  for (let i = 0; i < COLS; i++) {
+    const level = clamp(heights[i] / ROWS, 0, 1);
+    sum += level;
+    if (i < bassBands) bass += level;
+  }
+  const bTarget = clamp((bass / bassBands) * 1.35, 0, 1);
+  const eTarget = clamp((sum / COLS) * 1.55, 0, 1);
+  const k = 1 - Math.exp(-dt / 0.14);
+  vizBass += (bTarget - vizBass) * k;
+  vizEnergy += (eTarget - vizEnergy) * k;
+  if (!cardEl) cardEl = document.querySelector(".card");
+  if (cardEl && now - lastDomT > 66) {
+    lastDomT = now;
+    cardEl.style.setProperty("--bass", vizBass.toFixed(3));
+    cardEl.style.setProperty("--energy", vizEnergy.toFixed(3));
+  }
+}
+
 function drawFrame(now) {
   rafId = requestAnimationFrame(drawFrame);
   if (!W) return;
@@ -555,6 +661,7 @@ function drawFrame(now) {
   if (dt > 0.05) dt = 0.05;
 
   updateBands(dt, t);
+  updateEnergy(dt, now);
   if (onVizFrame) onVizFrame(now, dt, t);
 
   ctx.clearRect(0, 0, W, H);
@@ -562,8 +669,8 @@ function drawFrame(now) {
 
   const gapX = W / COLS, gapY = H / ROWS;
   const baseR = Math.min(gapX, gapY) * 0.33;
-  const bodyR = baseR * 1.03;
-  const peakR = baseR * 1.06;
+  const bodyR = baseR * 1.01;
+  const peakR = baseR * 1.08;
   const white = new Path2D();
   const amber = new Path2D();
   const peakXs = [], peakYs = [];
@@ -571,32 +678,62 @@ function drawFrame(now) {
 
   for (let c = 0; c < COLS; c++) {
     const x = (c + 0.5) * gapX;
-    const full = Math.min(ROWS, Math.round(heights[c]));
-    const peakRow = Math.min(ROWS - 1, Math.round(peaks[c]));
+    const full = Math.min(ROWS, Math.max(0, Math.round(heights[c])));
     for (let row = 0; row < full; row++) {
-      if (row === peakRow) continue;
       const y = H - (row + 0.5) * gapY;
       addDot(row >= AMBER_ZONE ? amber : white, x, y, bodyR);
     }
-    if (peaks[c] > 0.35) {
+    if (peaks[c] > 0.32) {
+      // Peak caps glide smoothly in sub-row steps instead of snapping row to row.
+      const p = Math.min(peaks[c], ROWS - 1);
       peakXs.push(x);
-      peakYs.push(H - (peakRow + 0.5) * gapY);
+      peakYs.push(H - (p + 0.5) * gapY);
     }
   }
 
+  // 1) Soft bloom: render lit dots into a half-res buffer, then blur-add them.
+  const bw = bloomLayer.width, bh = bloomLayer.height;
+  const bctx = bloomLayer.getContext("2d");
+  bctx.setTransform(1, 0, 0, 1, 0, 0);
+  bctx.clearRect(0, 0, bw, bh);
+  bctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+  bctx.fillStyle = "rgba(244, 241, 234, 0.85)";
+  bctx.fill(white);
+  bctx.fillStyle = "rgba(242, 178, 51, 1)";
+  bctx.fill(amber);
+  if (peakXs.length) {
+    bctx.fillStyle = "rgba(252, 190, 78, 1)";
+    bctx.beginPath();
+    for (let i = 0; i < peakXs.length; i++) {
+      bctx.moveTo(peakXs[i] + peakR, peakYs[i]);
+      bctx.arc(peakXs[i], peakYs[i], peakR, 0, TAU);
+    }
+    bctx.fill();
+  }
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha = 0.58;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  if ("filter" in ctx) ctx.filter = "blur(4px)";
+  ctx.drawImage(bloomLayer, 0, 0, bw, bh, 0, 0, W, H);
+  ctx.restore();
+
+  // 2) Peak halos.
   if (peakXs.length) {
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    const gs = peakR * 7.2;
+    const gs = peakR * 8.5;
     for (let i = 0; i < peakXs.length; i++) {
       ctx.drawImage(glowSprite, peakXs[i] - gs / 2, peakYs[i] - gs / 2, gs, gs);
     }
     ctx.restore();
   }
 
-  ctx.fillStyle = "#f4f1ea";
+  // 3) Crisp lit LEDs on top.
+  ctx.fillStyle = "#f6f2ea";
   ctx.fill(white);
-  ctx.fillStyle = "#f2b233";
+  ctx.fillStyle = "#f4b238";
   ctx.fill(amber);
   if (peakXs.length) {
     ctx.beginPath();
@@ -604,8 +741,19 @@ function drawFrame(now) {
       ctx.moveTo(peakXs[i] + peakR, peakYs[i]);
       ctx.arc(peakXs[i], peakYs[i], peakR, 0, TAU);
     }
-    ctx.fillStyle = "#f6b83e";
+    ctx.fillStyle = "#ffc65e";
     ctx.fill();
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = "rgba(255, 248, 228, 0.75)";
+    ctx.beginPath();
+    for (let i = 0; i < peakXs.length; i++) {
+      const cr = peakR * 0.34;
+      ctx.moveTo(peakXs[i] + cr, peakYs[i] - peakR * 0.22);
+      ctx.arc(peakXs[i], peakYs[i] - peakR * 0.22, cr, 0, TAU);
+    }
+    ctx.fill();
+    ctx.restore();
   }
 }
 
@@ -863,11 +1011,19 @@ function currentMeta() {
 function applyMeta() {
   const m = currentMeta();
   const titleEl = $("trackTitle"), subEl = $("trackSubtitle"), badgeEl = $("sourceBadge");
-  if (titleEl.textContent !== m.title) titleEl.textContent = m.title;
+  const titleChanged = titleEl.textContent !== m.title && titleEl.textContent !== "";
+  const subChanged = subEl.textContent !== m.subtitle && subEl.textContent !== "";
+  if (titleChanged) { titleEl.textContent = m.title; replayMetaIn(titleEl); }
   titleEl.title = m.title;
-  if (subEl.textContent !== m.subtitle) subEl.textContent = m.subtitle;
+  if (subChanged) { subEl.textContent = m.subtitle; replayMetaIn(subEl); }
   subEl.title = m.subtitle;
   if (badgeEl.textContent !== m.badge) badgeEl.textContent = m.badge;
+}
+
+function replayMetaIn(el) {
+  el.classList.remove("meta-in");
+  void el.offsetWidth;
+  el.classList.add("meta-in");
 }
 
 function setMode(next) {
