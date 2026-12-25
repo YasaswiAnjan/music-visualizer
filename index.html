@@ -49,7 +49,7 @@
       align-items: center;
       width: min(560px, 92vw);
     }
-    .stage.show-poster {
+    .stage.show-disc {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
       align-items: center;
@@ -64,31 +64,49 @@
       width: 100%;
       min-width: 0;
     }
-    .poster-panel {
+    .disc-panel {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 28px;
-      overflow: hidden;
-      background: #0a0a0a;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow:
-        0 40px 100px rgba(0, 0, 0, 0.78),
-        0 0 90px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       isolation: isolate;
-      animation: posterIn 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation: discIn 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .poster-panel::after {
+    .disc-panel::before {
+      content: "";
+      position: absolute;
+      inset: 3%;
+      border-radius: 50%;
+      box-shadow: 0 34px 74px rgba(0, 0, 0, 0.78), 0 8px 26px rgba(0, 0, 0, 0.62);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .disc-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .disc-clip::after {
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: 50%;
       pointer-events: none;
-      border-radius: inherit;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 22%, transparent 76%, rgba(0, 0, 0, 0.22));
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.15),
+        inset 0 0 26px rgba(0, 0, 0, 0.32);
     }
-    .poster-img {
+    .disc-rotor {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #111;
+      animation: discSpin 16s linear infinite;
+      will-change: transform;
+    }
+    .disc-panel.paused .disc-rotor { animation-play-state: paused; }
+    .disc-layer {
       position: absolute;
       inset: 0;
       background-position: center;
@@ -97,8 +115,64 @@
       opacity: 0;
       transition: opacity 0.85s ease;
     }
-    .poster-img.on { opacity: 1; }
-    @keyframes posterIn {
+    .disc-layer.on { opacity: 1; }
+    .disc-rings {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.07) 1px 3px);
+      mix-blend-mode: overlay;
+    }
+    .disc-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        conic-gradient(from 24deg,
+          rgba(255, 255, 255, 0) 0deg,
+          rgba(255, 255, 255, 0.24) 18deg,
+          rgba(255, 255, 255, 0.05) 44deg,
+          rgba(255, 255, 255, 0) 82deg,
+          rgba(255, 255, 255, 0.12) 128deg,
+          rgba(255, 255, 255, 0) 168deg,
+          rgba(255, 255, 255, 0.24) 198deg,
+          rgba(255, 255, 255, 0.05) 224deg,
+          rgba(255, 255, 255, 0) 262deg,
+          rgba(255, 255, 255, 0.12) 308deg,
+          rgba(255, 255, 255, 0) 348deg,
+          rgba(255, 255, 255, 0) 360deg);
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+    .disc-hole {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14%;
+      height: 14%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 36%, #262626 0%, #0d0d0d 42%, #040404 100%);
+      box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.24),
+        0 0 0 6px rgba(0, 0, 0, 0.32),
+        inset 0 3px 8px rgba(0, 0, 0, 0.95);
+    }
+    .disc-hole::after {
+      content: "";
+      position: absolute;
+      inset: 27%;
+      border-radius: 50%;
+      background: #050505;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95), 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+    @keyframes discSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes discIn {
       from { opacity: 0; transform: translateY(12px) scale(0.985); }
       to { opacity: 1; transform: none; }
     }
@@ -421,13 +495,13 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     @media (max-width: 900px) {
-      .stage.show-poster {
+      .stage.show-disc {
         display: flex;
         flex-direction: column;
         gap: 16px;
         width: min(560px, 92vw);
       }
-      .stage.show-poster .poster-panel { width: 100%; }
+      .stage.show-disc .disc-panel { width: 100%; }
     }
     @media (max-width: 420px) {
       .card { padding: 22px 20px 24px; border-radius: 24px; }
@@ -435,14 +509,14 @@
       .controls { gap: 2px; padding: 4px; }
       button, .file-btn { padding: 7px 10px; font-size: 12px; }
       .lyrics { padding: 11px 12px 12px; min-height: 100px; }
-      .poster-panel { border-radius: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       button, .file-btn, .toast, .sp-progress-fill { transition: none; }
       .meta-in, .lyrics-now.swap { animation: none; }
       button.mic-live .mic-dot { animation: none; }
-      .poster-img { transition: none; }
-      .poster-panel { animation: none; }
+      .disc-layer { transition: none; }
+      .disc-panel { animation: none; }
+      .disc-rotor { animation: none; }
     }
   </style>
 </head>
@@ -525,9 +599,16 @@
       </div>
     </section>
     </div>
-    <aside class="poster-panel" id="posterPanel" role="img" aria-label="Album art" hidden>
-      <div class="poster-img" id="posterLayerA" aria-hidden="true"></div>
-      <div class="poster-img" id="posterLayerB" aria-hidden="true"></div>
+    <aside class="disc-panel" id="discPanel" role="img" aria-label="Album art" hidden>
+      <div class="disc-clip" aria-hidden="true">
+        <div class="disc-rotor" id="discRotor">
+          <div class="disc-layer" id="discLayerA"></div>
+          <div class="disc-layer" id="discLayerB"></div>
+          <div class="disc-rings"></div>
+          <div class="disc-sheen"></div>
+          <div class="disc-hole"></div>
+        </div>
+      </div>
     </aside>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1712,69 +1793,71 @@ function getSpotifySnapshot(now) {
   return sdkSnap || remoteSnap;
 }
 
-/* ── Album-art poster (shown beside the player while Spotify is playing) ── */
-let posterWanted = "", posterFailedUrl = "", posterLayerIdx = 0;
+/* ── Rotating CD with the album art (shown beside the player on Spotify) ── */
+let discWanted = "", discFailedUrl = "", discLayerIdx = 0;
 
-function updatePoster(snap) {
+function updateDisc(snap) {
   const connected = hasSpotifySession() && !!spState.user;
   const url = (connected && snap && snap.hasTrack && !snap.isAd && snap.image) ? snap.image : "";
-  const poster = $("posterPanel");
-  if (poster) {
+  const panel = $("discPanel");
+  if (panel) {
     const label = (url && snap) ? "Album art: " + snap.title + (snap.subtitle ? " — " + snap.subtitle : "") : "Album art";
-    if (poster.getAttribute("aria-label") !== label) poster.setAttribute("aria-label", label);
+    if (panel.getAttribute("aria-label") !== label) panel.setAttribute("aria-label", label);
+    const paused = !(url && snap && snap.isPlaying);
+    if (panel.classList.contains("paused") !== paused) panel.classList.toggle("paused", paused);
   }
-  setPoster(url);
+  setDisc(url);
 }
 
-function setPoster(url) {
+function setDisc(url) {
   url = String(url || "");
-  if (url && url === posterFailedUrl) url = "";
-  if (url === posterWanted) return;
-  posterWanted = url;
-  if (!url) { clearPosterLayers(); return; }
-  // Preload so the crossfade never flashes an empty frame.
+  if (url && url === discFailedUrl) url = "";
+  if (url === discWanted) return;
+  discWanted = url;
+  if (!url) { clearDiscLayers(); return; }
+  // Preload so the crossfade never flashes an empty disc.
   const img = new Image();
-  img.onload = () => { if (posterWanted === url) showPoster(url); };
+  img.onload = () => { if (discWanted === url) showDisc(url); };
   img.onerror = () => {
-    if (posterWanted !== url) return;
-    posterFailedUrl = url;
-    posterWanted = "";
-    clearPosterLayers();
+    if (discWanted !== url) return;
+    discFailedUrl = url;
+    discWanted = "";
+    clearDiscLayers();
   };
   img.src = url;
 }
 
-function relayoutAfterPosterChange() {
-  const panel = $("posterPanel");
+function relayoutAfterDiscChange() {
+  const panel = $("discPanel");
   const stage = document.querySelector(".stage");
-  if (stage) stage.classList.toggle("show-poster", !!(panel && !panel.hidden));
-  // The visualizer column changes width when the poster opens/closes.
+  if (stage) stage.classList.toggle("show-disc", !!(panel && !panel.hidden));
+  // The visualizer column changes width when the disc opens/closes.
   requestAnimationFrame(() => { layout(); });
 }
 
-function showPoster(url) {
-  const layers = [$("posterLayerA"), $("posterLayerB")];
-  posterLayerIdx = 1 - posterLayerIdx;
-  const layer = layers[posterLayerIdx], other = layers[1 - posterLayerIdx];
+function showDisc(url) {
+  const layers = [$("discLayerA"), $("discLayerB")];
+  discLayerIdx = 1 - discLayerIdx;
+  const layer = layers[discLayerIdx], other = layers[1 - discLayerIdx];
   if (layer) {
     layer.style.backgroundImage = 'url("' + url.replace(/["\\]/g, "\\$&") + '")';
     layer.classList.add("on");
   }
   if (other) other.classList.remove("on");
-  const panel = $("posterPanel");
+  const panel = $("discPanel");
   if (panel) panel.hidden = false;
-  relayoutAfterPosterChange();
+  relayoutAfterDiscChange();
 }
 
-function clearPosterLayers() {
-  posterWanted = "";
-  ["posterLayerA", "posterLayerB"].forEach((id) => {
+function clearDiscLayers() {
+  discWanted = "";
+  ["discLayerA", "discLayerB"].forEach((id) => {
     const el = $(id);
     if (el) el.classList.remove("on");
   });
-  const panel = $("posterPanel");
+  const panel = $("discPanel");
   if (panel) panel.hidden = true;
-  relayoutAfterPosterChange();
+  relayoutAfterDiscChange();
 }
 
 /* ── Synced lyrics (LRCLIB, shown whenever Spotify is connected) ─────────── */
@@ -2189,7 +2272,7 @@ function clearSpotifySession(setupMsg) {
   spState.sdk = { player: null, deviceId: null, ready: false, loading: null, state: null, at: 0, error: "", accountError: false };
   if (setupMsg) spState.setupMsg = setupMsg;
   hideLyrics();
-  setPoster("");
+  setDisc("");
   if (mode === "spotify") setMode("demo");
   refreshSpotifyUI();
   updateSourceUI();
@@ -2257,7 +2340,7 @@ function refreshSpotifyUI() {
   show($("spAccount"), connected);
   if (!connected) {
     hideLyrics();
-    setPoster("");
+    setDisc("");
     const m = $("spSetupMsg");
     if (m && m.textContent !== (spState.setupMsg || "")) m.textContent = spState.setupMsg || "";
     return;
@@ -2305,7 +2388,7 @@ function tickSpotifyUI(now) {
   if (now - lastTickAt < 100) return;
   lastTickAt = now;
   const snap = getSpotifySnapshot(now);
-  updatePoster(snap);
+  updateDisc(snap);
   if (!$("spotifyPanel").hidden) updateProgressUI(snap);
   if (mode === "spotify") applyMeta();
   const key = snapStateKey(snap);
