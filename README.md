@@ -1,6 +1,6 @@
 # Dot-Matrix Music Visualizer
 
-A single-file, Spotify-aware **now-playing music visualizer** that renders a full-spectrum audio-reactive LED dot matrix on a canvas, with synced lyrics and a rotating CD made from the current track's album art.
+A single-file, Spotify-aware **now-playing music visualizer** that renders a full-spectrum audio-reactive LED dot matrix on a canvas, with synced lyrics and a turntable whose spinning record is made from the current track's album art.
 
 **Live site:** <https://yasaswianjan.github.io/music-visualizer/>
 
@@ -20,7 +20,8 @@ A single-file, Spotify-aware **now-playing music visualizer** that renders a ful
   - **Premium:** **Play here** plays inside the card in the browser via the Web Playback SDK.
   - **Share audio:** optional tab/system audio capture so the dots react to the real sound (Spotify's stream is DRM-protected).
 - **Synced lyrics** — automatic time-synced lyrics from [LRCLIB](https://lrclib.net) whenever Spotify is connected and a track is playing. Cached locally in the browser.
-- **Rotating CD** — when a track with cover art is playing, the layout becomes two columns: the player on the left and a large spinning CD on the right with the album art printed on the disc (grooves, sheen, centre hub). Pauses with playback, cross-fades on track change, and stacks on narrow screens.
+- **Vinyl deck** — a two-column layout with the player on the left and a turntable on the right. The whole face of the spinning record is the album art (with grooves, sheen and a centre hub); the tonearm rides the disc while music plays and swings out to its arm rest when playback pauses or stops. Locally generated disc art fills in for Demo, Audio File, Live Mic, Spotify standby/ads, and tracks whose artwork is missing or fails to load. Cross-fades on track changes and stacks below the player on narrow screens.
+- **Poster-matched accent** — the card's LED-dot outline, turntable glow, tonearm details, controls, lyrics and visualizer accent follow the current disc art — the generated poster's palette, or two dominant hues sampled in-browser from the playing track's cover art when cross-origin access allows. The sampled accent stays put across pause/resume.
 - **Lower Third** — toggle a caption overlay. Press `Esc` to close the Spotify panel.
 
 ## Using the live site
@@ -71,7 +72,7 @@ and always open it via `127.0.0.1` (not `localhost`). Microphone access also req
 - Audio is analysed in the browser with the **Web Audio API** (`AnalyserNode`) and drawn on a 2D `<canvas>` via `requestAnimationFrame`.
 - Spotify auth uses **Authorization Code + PKCE**; tokens are stored only in the browser's `localStorage`.
 - Synced lyrics are fetched from LRCLIB using the track title, artist, and duration reported by Spotify.
-- Album art is loaded directly from Spotify's image CDN.
+- Album art is loaded directly from Spotify's image CDN; when cross-origin access allows, a tiny local canvas sample picks its two main hues for the accent color (no extra service).
 
 ## Privacy & notes
 
