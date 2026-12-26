@@ -83,7 +83,7 @@
         radial-gradient(40% 34% at 77% 13%, rgba(var(--accent-rgb), 0.16), transparent 72%),
         radial-gradient(56% 48% at 12% 92%, rgba(var(--accent-b-rgb), 0.15), transparent 72%),
         radial-gradient(62% 52% at 45% 52%, rgba(var(--accent-rgb), 0.055), transparent 72%),
-        linear-gradient(148deg, #211f23 0%, #161417 40%, #0a090c 100%);
+        linear-gradient(148deg, #202020 0%, #151515 40%, #0a0a0a 100%);
       border: 1px solid rgba(255, 255, 255, 0.1);
       user-select: none;
       box-shadow:
@@ -125,7 +125,7 @@
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       z-index: 7;
-      background: radial-gradient(circle at 35% 30%, #aaa6ad 0%, #504d53 42%, #1a181c 78%);
+      background: radial-gradient(circle at 35% 30%, #a9a9a9 0%, #505050 42%, #1a1a1a 78%);
       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.6);
     }
     .screw::before, .screw::after {
@@ -135,7 +135,7 @@
       top: 50%;
       width: 62%;
       height: 1px;
-      background: rgba(10, 9, 12, 0.72);
+      background: rgba(10, 10, 10, 0.72);
     }
     .screw::before { transform: translate(-50%, -50%) rotate(42deg); }
     .screw::after { transform: translate(-50%, -50%) rotate(-48deg); }
@@ -153,7 +153,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      color: #aaa6ad;
+      color: #a9a9a9;
       font-size: clamp(8.5px, 1vw, 10.5px);
       font-weight: 500;
       letter-spacing: 0.16em;
@@ -169,7 +169,7 @@
       color: var(--accent-pale);
       font-weight: 600;
     }
-    .vinyl-panel.paused .deck-status { color: #9c98a2; }
+    .vinyl-panel.paused .deck-status { color: #9c9c9c; }
     .deck-status-dot {
       width: 6px;
       height: 6px;
@@ -179,7 +179,7 @@
       box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.9);
       animation: statusPulse 2.2s ease-in-out infinite;
     }
-    .vinyl-panel.paused .deck-status-dot { background: #615e67; box-shadow: none; animation: none; }
+    .vinyl-panel.paused .deck-status-dot { background: #616161; box-shadow: none; animation: none; }
     .deck-meter {
       margin-left: auto;
       display: flex;
@@ -214,7 +214,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: #9c98a2;
+      color: #9c9c9c;
       letter-spacing: 0.16em;
     }
     .deck-spec i {
@@ -236,7 +236,7 @@
       border-radius: 50%;
       z-index: 2;
       background:
-        radial-gradient(circle at 50% 50%, #060607 0 68%, rgba(var(--accent-rgb), 0.08) 69% 78%, #18171a 79% 82%, #0a090b 83% 91%, rgba(var(--accent-rgb), 0.16) 92% 96%, #0b0a0c 97% 100%);
+        radial-gradient(circle at 50% 50%, #060606 0 68%, rgba(var(--accent-rgb), 0.08) 69% 78%, #181818 79% 82%, #0a0a0a 83% 91%, rgba(var(--accent-rgb), 0.16) 92% 96%, #0b0b0b 97% 100%);
       box-shadow:
         0 24px 46px rgba(0, 0, 0, 0.72),
         0 8px 18px rgba(0, 0, 0, 0.6),
@@ -248,7 +248,7 @@
       inset: 3.33%;
       border-radius: 50%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, #0b0b0d 0 95%, #221f24 97% 98.5%, #09090a 100%);
+      background: radial-gradient(circle at 50% 50%, #0b0b0b 0 95%, #222222 97% 98.5%, #090909 100%);
       box-shadow:
         0 0 0 1.5px rgba(255, 255, 255, 0.1),
         0 14px 26px rgba(0, 0, 0, 0.7),
@@ -266,7 +266,7 @@
       z-index: 0;
       border-radius: 50%;
       overflow: hidden;
-      background: #121214;
+      background: #121212;
     }
     .record-art::after {
       content: "";
@@ -336,7 +336,7 @@
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background:
-        radial-gradient(circle at 50% 50%, #08080a 0 24%, #d8d5da 27% 38%, #79757d 41% 56%, #2b292e 59% 80%, rgba(8, 8, 10, 0.72) 83% 100%);
+        radial-gradient(circle at 50% 50%, #080808 0 24%, #d8d8d8 27% 38%, #797979 41% 56%, #2b2b2b 59% 80%, rgba(8, 8, 8, 0.72) 83% 100%);
       box-shadow:
         0 2px 7px rgba(0, 0, 0, 0.68),
         0 0 0 1px rgba(var(--accent-rgb), 0.38),
@@ -402,7 +402,7 @@
       background: var(--accent);
       box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.85);
     }
-    .vinyl-panel.paused .deck-foot-dot { background: #64616a; box-shadow: none; }
+    .vinyl-panel.paused .deck-foot-dot { background: #646464; box-shadow: none; }
     .deck-title {
       flex: 0 1 auto;
       max-width: 48%;
@@ -413,11 +413,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .deck-sep { flex: none; color: #6e6b73; }
+    .deck-sep { flex: none; color: #6e6e6e; }
     .deck-sub {
       flex: 1 1 auto;
       min-width: 0;
-      color: #9c98a1;
+      color: #9c9c9c;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -959,28 +959,28 @@
           <defs>
             <linearGradient id="armMetal" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#fffdf7"/>
-              <stop offset="0.18" stop-color="#b9b4ba"/>
-              <stop offset="0.46" stop-color="#625d65"/>
-              <stop offset="0.68" stop-color="#dfdce1"/>
-              <stop offset="1" stop-color="#4f4a52"/>
+              <stop offset="0.18" stop-color="#b9b9b9"/>
+              <stop offset="0.46" stop-color="#626262"/>
+              <stop offset="0.68" stop-color="#dddddd"/>
+              <stop offset="1" stop-color="#4d4d4d"/>
             </linearGradient>
             <radialGradient id="pivotMetal" cx="34%" cy="28%" r="78%">
               <stop offset="0" stop-color="#fffaf1"/>
-              <stop offset="0.24" stop-color="#b7b1b8"/>
-              <stop offset="0.52" stop-color="#5a555d"/>
-              <stop offset="0.8" stop-color="#1d1b20"/>
-              <stop offset="1" stop-color="#433e46"/>
+              <stop offset="0.24" stop-color="#b7b7b7"/>
+              <stop offset="0.52" stop-color="#5a5a5a"/>
+              <stop offset="0.8" stop-color="#1d1d1d"/>
+              <stop offset="1" stop-color="#434343"/>
             </radialGradient>
             <radialGradient id="pivotCore" cx="40%" cy="34%" r="72%">
               <stop offset="0" class="accent-pale-stop"/>
               <stop offset="0.36" class="accent-stop"/>
-              <stop offset="0.64" stop-color="#231f26"/>
-              <stop offset="1" stop-color="#0a090c"/>
+              <stop offset="0.64" stop-color="#232323"/>
+              <stop offset="1" stop-color="#0a0a0a"/>
             </radialGradient>
             <linearGradient id="cartridge" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#4d4b52"/>
-              <stop offset="0.45" stop-color="#29272d"/>
-              <stop offset="1" stop-color="#131216"/>
+              <stop offset="0" stop-color="#4d4d4d"/>
+              <stop offset="0.45" stop-color="#292929"/>
+              <stop offset="1" stop-color="#131313"/>
             </linearGradient>
             <filter id="armShadow" x="-35%" y="-35%" width="170%" height="170%">
               <feDropShadow dx="4" dy="9" stdDeviation="5.5" flood-color="#000" flood-opacity="0.62"/>
@@ -991,16 +991,16 @@
           </defs>
 
           <!-- static pivot well -->
-          <circle cx="526" cy="145" r="38" fill="#060607" opacity="0.62"/>
+          <circle cx="526" cy="145" r="38" fill="#060606" opacity="0.62"/>
           <circle cx="524" cy="141" r="35" fill="url(#pivotMetal)" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"/>
-          <circle cx="524" cy="141" r="27" fill="#0f0e11" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+          <circle cx="524" cy="141" r="27" fill="#0f0f0f" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
           <path class="accent-stroke" d="M 524 107.5 A 33.5 33.5 0 0 1 557.2 147" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.55"/>
           <circle cx="524" cy="141" r="21.5" fill="url(#pivotMetal)" opacity="0.85"/>
           <circle cx="524" cy="141" r="15" fill="url(#pivotCore)" stroke="rgba(0,0,0,0.55)" stroke-width="1.2"/>
 
           <!-- arm rest: the parked tonearm settles here when playback stops -->
           <g class="arm-rest">
-            <ellipse cx="558" cy="347" rx="14" ry="8.5" fill="#060607" opacity="0.55"/>
+            <ellipse cx="558" cy="347" rx="14" ry="8.5" fill="#060606" opacity="0.55"/>
             <ellipse cx="557" cy="342" rx="9" ry="6.5" fill="url(#pivotMetal)" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
             <circle class="accent-fill" cx="557" cy="341" r="2.7" opacity="0.9"/>
             <rect x="552.5" y="317" width="9" height="27" rx="4.5" fill="url(#armMetal)" stroke="rgba(0,0,0,0.5)" stroke-width="0.9"/>
@@ -1014,7 +1014,7 @@
                 <!-- counterweight -->
                 <line x1="524" y1="141" x2="550" y2="80" stroke="url(#armMetal)" stroke-width="6.5" stroke-linecap="round"/>
                 <circle cx="551" cy="77" r="17" fill="url(#pivotMetal)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-                <circle cx="551" cy="77" r="9.5" fill="#17151a" stroke="rgba(255,255,255,0.12)"/>
+                <circle cx="551" cy="77" r="9.5" fill="#171717" stroke="rgba(255,255,255,0.12)"/>
                 <path d="M 540 68 A 14 14 0 0 1 560 65" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.3" stroke-linecap="round"/>
                 <!-- arm tube -->
                 <path d="M 524 141 C 506 172 499 207 491 239 C 479 283 451 350 423 386" fill="none" stroke="url(#armMetal)" stroke-width="7.4" stroke-linecap="round"/>
@@ -1023,7 +1023,7 @@
 
               <!-- headshell and cartridge, angled along the arm -->
               <g transform="translate(416 402) rotate(112.4)">
-                <rect x="-11" y="-24" width="22" height="48" rx="7" fill="#18161b" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
+                <rect x="-11" y="-24" width="22" height="48" rx="7" fill="#181818" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
                 <rect x="-8.5" y="-20" width="17" height="16" rx="4" fill="url(#pivotMetal)" opacity="0.9"/>
                 <rect x="-8.5" y="0" width="17" height="20" rx="4" fill="url(#cartridge)" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
                 <rect class="accent-fill" x="-8.5" y="-1.6" width="17" height="3" rx="1.5"/>
@@ -1159,9 +1159,18 @@ function hslToRgb(h, s, l) {
   };
   return [channel(h + 1 / 3) * 255, channel(h) * 255, channel(h - 1 / 3) * 255];
 }
+function isPurpleHue(h) {
+  h = ((h % 360) + 360) % 360;
+  return h >= 235 && h <= 345;
+}
+function avoidPurpleHue(h) {
+  h = ((h % 360) + 360) % 360;
+  if (!isPurpleHue(h)) return h;
+  return h < 290 ? 220 : 12;
+}
 function tuneAccentRgb(rgb) {
   const [h, s, l] = rgbToHsl(rgb);
-  return hslToRgb(h, clamp(s, 0.48, 1), clamp(l, 0.56, 0.72));
+  return hslToRgb(avoidPurpleHue(h), clamp(s, 0.48, 1), clamp(l, 0.56, 0.72));
 }
 function makeAccentTheme(aRgb, bRgb) {
   const a = tuneAccentRgb(aRgb);
@@ -2332,11 +2341,11 @@ function getSpotifySnapshot(now) {
 /* ── Vinyl deck: the cover art wraps the whole record face ── */
 const POSTER_PALETTES = {
   ember:  { bgA: "#3a1a08", bgB: "#0b0605", a: "#ffb23e", b: "#ff6038", ink: "#fff5e1", dim: "#e2b274" },
-  violet: { bgA: "#2c1150", bgB: "#07050d", a: "#ff5bd8", b: "#8d6bff", ink: "#fff0fc", dim: "#d5b0ee" },
-  lagoon: { bgA: "#07353a", bgB: "#03090e", a: "#58ecd3", b: "#4d8dff", ink: "#ecfffb", dim: "#94d9d0" },
-  rose:   { bgA: "#431027", bgB: "#0c0508", a: "#ff7aa1", b: "#ffb45e", ink: "#fff1f4", dim: "#eab0bf" }
+  grove:  { bgA: "#0d3322", bgB: "#040c08", a: "#6fe3a1", b: "#b6e05a", ink: "#f2fff6", dim: "#a3d8b8" },
+  coral:  { bgA: "#42140d", bgB: "#0c0504", a: "#ff8066", b: "#ffb45e", ink: "#fff3ef", dim: "#eab6a6" },
+  lagoon: { bgA: "#07353a", bgB: "#03090e", a: "#58ecd3", b: "#4d8dff", ink: "#ecfffb", dim: "#94d9d0" }
 };
-const POSTER_PALETTE_KEYS = ["ember", "violet", "lagoon", "rose"];
+const POSTER_PALETTE_KEYS = ["ember", "grove", "coral", "lagoon"];
 const posterCache = new Map();
 const vinylPosterFailed = new Set();
 let vinylPosterWanted = "", vinylPosterShown = "", vinylLayerIdx = 0, vinylSig = "", vinylThemeUrl = "", accentSampleToken = 0;
@@ -2425,7 +2434,7 @@ function buildPosterSvg(title, subtitle, kicker, paletteKey, seed) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="${p.bgA}"/><stop offset="0.62" stop-color="${p.bgB}"/><stop offset="1" stop-color="#050407"/>
+    <stop offset="0" stop-color="${p.bgA}"/><stop offset="0.62" stop-color="${p.bgB}"/><stop offset="1" stop-color="#050505"/>
   </linearGradient>
   <radialGradient id="glow" cx="70%" cy="34%" r="68%">
     <stop offset="0" stop-color="${p.a}" stop-opacity="0.4"/><stop offset="0.55" stop-color="${p.b}" stop-opacity="0.14"/><stop offset="1" stop-color="${p.b}" stop-opacity="0"/>
@@ -2486,7 +2495,7 @@ function extractAccentPair(data) {
     const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
     if (a < 180) continue;
     const [h, s, l] = rgbToHsl([r, g, b]);
-    if (s < 0.2 || l < 0.15 || l > 0.92) continue;
+    if (s < 0.2 || l < 0.15 || l > 0.92 || isPurpleHue(h)) continue;
     const weight = s * (0.45 + 0.55 * l);
     const bk = Math.floor(h / 10) % 36;
     const cur = buckets.get(bk) || { w: 0, r: 0, g: 0, b: 0 };
@@ -2510,7 +2519,7 @@ function extractAccentPair(data) {
     b = [v.r / v.w, v.g / v.w, v.b / v.w];
   } else {
     const [h, s, l] = rgbToHsl(a);
-    b = hslToRgb(h + 28, clamp(s, 0.45, 1), clamp(l, 0.55, 0.7));
+    b = hslToRgb(avoidPurpleHue(h + 28), clamp(s, 0.45, 1), clamp(l, 0.55, 0.7));
   }
   return { a, b };
 }
@@ -2540,8 +2549,8 @@ function vinylView(snap) {
   const connected = hasSpotifySession() && !!spState.user;
   if (connected) {
     if (snap && snap.isAd) {
-      const url = posterArt("Station Break", "Advertisement", "SPOTIFY · PAUSED", "violet", 0.22);
-      return { key: "ad", url, fallback: url, paletteKey: "violet", title: "Advertisement", subtitle: "Spotify", spinning: false, status: "Paused" };
+      const url = posterArt("Station Break", "Advertisement", "SPOTIFY · PAUSED", "ember", 0.22);
+      return { key: "ad", url, fallback: url, paletteKey: "ember", title: "Advertisement", subtitle: "Spotify", spinning: false, status: "Paused" };
     }
     if (snap && snap.hasTrack) {
       const title = snap.title || "Now Playing";
@@ -2557,8 +2566,8 @@ function vinylView(snap) {
         status: spinning ? "Now spinning" : "Paused"
       };
     }
-    const url = posterArt("Stand By", "Waiting for Spotify playback", "SPOTIFY · VINYL DECK", "violet", 0.42);
-    return { key: "standby", url, fallback: url, paletteKey: "violet", title: "Stand By", subtitle: "Waiting for Spotify playback", spinning: false, status: "Standing by" };
+    const url = posterArt("Stand By", "Waiting for Spotify playback", "SPOTIFY · VINYL DECK", "lagoon", 0.42);
+    return { key: "standby", url, fallback: url, paletteKey: "lagoon", title: "Stand By", subtitle: "Waiting for Spotify playback", spinning: false, status: "Standing by" };
   }
   if (mode === "audio") {
     const title = fileMeta.title || "Audio File";
@@ -2574,8 +2583,8 @@ function vinylView(snap) {
     };
   }
   if (mode === "mic") {
-    const url = posterArt("Live Mic", "Microphone input", "LIVE INPUT · ANALOG", "rose", 0.31);
-    return { key: "mic", url, fallback: url, paletteKey: "rose", title: "Live Mic", subtitle: "Microphone input", spinning: true, status: "Now spinning" };
+    const url = posterArt("Live Mic", "Microphone input", "LIVE INPUT · ANALOG", "coral", 0.31);
+    return { key: "mic", url, fallback: url, paletteKey: "coral", title: "Live Mic", subtitle: "Microphone input", spinning: true, status: "Now spinning" };
   }
   const url = posterArt("Demo Signal", "Wide-spectrum preview", "DOT MATRIX · SIDE A", "ember", 0.713);
   return { key: "demo", url, fallback: url, paletteKey: "ember", title: "Demo Signal", subtitle: "Wide-spectrum preview", spinning: true, status: "Now spinning" };
